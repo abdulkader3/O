@@ -1,0 +1,38 @@
+[package]
+name = "screen-flashlight"
+version = "0.1.0"
+description = "Turn your screen into a flashlight"
+authors = ["Kader"]
+edition = "2021"
+
+[lib]
+name = "screen_flashlight_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-process = "2"
+tauri-plugin-shell = "2"
+windows = { version = "0.62.2", features = [
+    "Win32_Devices_Display",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_System_Wmi",
+    "Win32_System_LibraryLoader",
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Foundation",
+    "Foundation_Collections",
+] }
+log = "0.4"
+env_logger = "0.11"
+image = "0.25.10"
+
